@@ -1,0 +1,55 @@
+# RARE project website
+
+Static, responsive project page for **Action-aware visual steering for world-action models**.
+
+Public site: <https://gfmei.github.io/rare/> · Repository: <https://github.com/gfmei/rare>
+
+## Preview
+
+From the repository root:
+
+```bash
+python3 -m http.server 8765 --directory docs
+```
+
+Open <http://localhost:8765/>. No package installation, build, external fonts, analytics or CDN scripts are required. The paper PDF is downloaded only when opened.
+
+## Publishing
+
+GitHub Pages publishes `main` → `/docs` using its built-in branch deployment. In the repository's **Settings → Pages**, the publishing source is **Deploy from a branch**, with branch **main** and folder **/docs**. The `.nojekyll` file keeps the HTML, CSS, JavaScript and assets unchanged. No custom Actions workflow or additional token scope is needed. This follows the [official GitHub Pages publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+All runtime asset paths are relative, so deployment under `/rare/` works without a build-time base path. To move the site, update the canonical URL, social preview URLs, and repository links in `index.html`.
+
+## Editing
+
+- `index.html`: paper title, author order, affiliations, prose, result table, links and citation.
+- `styles.css`: responsive layout and the paper's purple visual identity.
+- `app.js`: result chart, task/budget/keyframe controls and BibTeX copy fallback.
+- `scenes.js`: six recorded visualization reruns, with checkpoint and outcome metadata.
+- `citation.bib`: downloadable preprint citation. Keep it synchronized with the citation displayed in `index.html`.
+- `assets/rare-paper.pdf`: 22-page author preprint with supplement, compiled from the manuscript on 1 December 2026. No arXiv identifier was supplied; the page links to this PDF rather than inventing one.
+- `assets/provenance.json`: original asset paths, SHA256 hashes, PDF page/image references and conversion details.
+
+## Research sources and distinctions
+
+The source manuscript is the local `6a5754b400c83c7bb746dd2e` checkout. The website does not use the older SWAM README's v3 experiment table.
+
+- Title and authors: `main.tex` and `authors.tex`.
+- Method: `sec/0_abstract.tex`, `sec/1_intro.tex`, `sec/3_method.tex`.
+- Matched results: `tables/robotwin.tex`. Website table and chart preserve the paper's displayed values; gains were computed before rounding.
+- The 240-token RARE row uses `experiments/author_reported_240_131126.json`. Preserve its reported mean (85.0), rather than calculating additional precision from rounded clean/randomized rates. Do not assign historical rollout checkpoint identities to this aggregate row.
+- Cost: `tables/efficiency.tex`. The FLOPs highlight is 5.8 / 1492.0 ≈ 0.4%, not a claim of zero latency overhead.
+- Protocol: `sec/4_exps.tex`. All 50 tasks, both settings, 100 episodes per task/setting; no independent training-seed error bars.
+- Rollouts: `figures/frames/scenes.json` and the six corresponding original PDFs. The viewer uses released 60-/240-token baselines, not the matched fine-tuning controls in the result chart. It includes both RARE successes and failures. These selected visualization reruns must not be used as benchmark results.
+- Relevance: original `figures/relevance_panels.pdf`, pages 4, 5, 7, 8 and 13.
+- Institution artwork: `figures/affiliations/`, with original source URLs recorded in the manuscript's `sources.json`. Logos retain their original colors and proportions; institution marks retain their owners' rights.
+
+The export helper renders existing PDF artwork and losslessly extracts embedded RGB rollout frames. It performs no training, evaluation, synthetic data generation or research-image retouching. To refresh assets from the manuscript:
+
+```bash
+uv run --with pymupdf --with pillow python docs/tools/export_assets.py \
+  --paper-dir /path/to/manuscript \
+  --paper-pdf /path/to/compiled/arxiv.pdf
+```
+
+Changing a result in the manuscript also requires updating the HTML table and `app.js`; the asset exporter deliberately does not import experiment identities or invent missing results.

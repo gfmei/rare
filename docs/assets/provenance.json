@@ -1,0 +1,847 @@
+{
+  "paper": "6a5754b400c83c7bb746dd2e",
+  "assets": {
+    "assets/figures/teaser.webp": {
+      "source": "figures/teaser_v12.pdf",
+      "source_sha256": "0987752bda9987cafd6df4dae4627086b6590f843980431a3aca8f266a95f1d0",
+      "page": 1,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/overview.webp": {
+      "source": "figures/overview_wam_v8.pdf",
+      "source_sha256": "fac73f6d4b9c9da14bf17fdc4928d267eec8907180d1cde116c13211bc07c078",
+      "page": 1,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/handover-predicted.webp": {
+      "source": "figures/relevance_panels.pdf",
+      "source_sha256": "adfff685e1077ea2cc7b30697aab4f51fb282225dd8513f7167806037bed3a7c",
+      "page": 4,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/handover-observed.webp": {
+      "source": "figures/relevance_panels.pdf",
+      "source_sha256": "adfff685e1077ea2cc7b30697aab4f51fb282225dd8513f7167806037bed3a7c",
+      "page": 5,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/bowls-predicted.webp": {
+      "source": "figures/relevance_panels.pdf",
+      "source_sha256": "adfff685e1077ea2cc7b30697aab4f51fb282225dd8513f7167806037bed3a7c",
+      "page": 7,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/bowls-observed.webp": {
+      "source": "figures/relevance_panels.pdf",
+      "source_sha256": "adfff685e1077ea2cc7b30697aab4f51fb282225dd8513f7167806037bed3a7c",
+      "page": 8,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/figures/relevance-scale.webp": {
+      "source": "figures/relevance_panels.pdf",
+      "source_sha256": "adfff685e1077ea2cc7b30697aab4f51fb282225dd8513f7167806037bed3a7c",
+      "page": 13,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/logos/hkust.webp": {
+      "source": "figures/affiliations/hkust.pdf",
+      "source_sha256": "70b4b8113a1a645ea8c6b305f40f4776e3de00e863cf1de268ab3c058748deb7",
+      "page": 1,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/logos/reykjavik.webp": {
+      "source": "figures/affiliations/reykjavik.pdf",
+      "source_sha256": "a8b78eb60cc40c4e6f498019175b4b30249dedbd7227fd50cebe8e221172efcc",
+      "page": 1,
+      "processing": "Rendered original PDF; lossless WebP"
+    },
+    "assets/logos/fbk.webp": {
+      "source": "figures/affiliations/fbk.png",
+      "source_sha256": "c08ee8365eca9722e7e8cbfab9c5bf099555a3e1b5d6ed430a05bcefcd1b64d5",
+      "processing": "Transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP"
+    },
+    "assets/logos/verona.webp": {
+      "source": "figures/affiliations/verona.png",
+      "source_sha256": "89678cee322b67eae951574a76772a5b8e7223a796d9aed332e5459d98794f2b",
+      "processing": "Transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP"
+    },
+    "assets/logos/tencent.webp": {
+      "source": "figures/affiliations/tencent.png",
+      "source_sha256": "5f2c7ae33573b9d313298578c503c1772dea6571860dbfd483641b13164de173",
+      "processing": "Transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP"
+    },
+    "assets/rollouts/place_empty_cup_4300000-rt-0.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-rt-16.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 14,
+      "step": 16,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-rt-32.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 15,
+      "step": 32,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-rt-46.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 16,
+      "step": 46,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-dense-0.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-dense-16.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 20,
+      "step": 16,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-dense-32.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 21,
+      "step": 32,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-dense-46.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 22,
+      "step": 46,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours-0.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours-16.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 25,
+      "step": 16,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours-32.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 26,
+      "step": 32,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours-46.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 27,
+      "step": 46,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours240-0.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 29,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours240-16.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 30,
+      "step": 16,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours240-32.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 31,
+      "step": 32,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/place_empty_cup_4300000-ours240-46.webp": {
+      "source": "figures/frames/qualitative.pdf",
+      "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
+      "xref": 32,
+      "step": 46,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-rt-0.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-rt-16.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 14,
+      "step": 16,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-rt-32.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 15,
+      "step": 32,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-rt-46.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 16,
+      "step": 46,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-dense-0.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-dense-16.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 20,
+      "step": 16,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-dense-32.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 21,
+      "step": 32,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-dense-46.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 22,
+      "step": 46,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours-0.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours-16.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 25,
+      "step": 16,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours-32.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 26,
+      "step": 32,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours-46.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 27,
+      "step": 46,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours240-0.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 29,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours240-16.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 30,
+      "step": 16,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours240-32.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 31,
+      "step": 32,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/stamp_seal_4300006-ours240-46.webp": {
+      "source": "figures/frames/qualitative_stamp_seal_4300006.pdf",
+      "source_sha256": "8b5e5bdd6c2c722996924bdf49872a8d99e27be011d2dc1ec76024fa0201e2d1",
+      "xref": 32,
+      "step": 46,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-rt-0.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-rt-16.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 14,
+      "step": 16,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-rt-32.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 15,
+      "step": 32,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-rt-57.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 16,
+      "step": 57,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-dense-0.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-dense-16.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 20,
+      "step": 16,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-dense-32.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 21,
+      "step": 32,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-dense-57.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 22,
+      "step": 57,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours-0.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours-16.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 25,
+      "step": 16,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours-32.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 26,
+      "step": 32,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours-57.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 27,
+      "step": 57,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours240-0.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 30,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours240-16.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 31,
+      "step": 16,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours240-32.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 32,
+      "step": 32,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/scan_object_4300090-ours240-57.webp": {
+      "source": "figures/frames/qualitative_scan_object_4300090.pdf",
+      "source_sha256": "3e216ed4ac5b8c99ccd1ebc9190cee3b0b56c89e4688e1ced8e260f9a63beb35",
+      "xref": 33,
+      "step": 57,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-rt-0.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-rt-32.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 14,
+      "step": 32,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-rt-48.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 15,
+      "step": 48,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-rt-80.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 16,
+      "step": 80,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-dense-0.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-dense-32.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 20,
+      "step": 32,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-dense-48.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 21,
+      "step": 48,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-dense-80.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 22,
+      "step": 80,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours-0.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours-32.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 25,
+      "step": 32,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours-48.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 26,
+      "step": 48,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours-80.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 27,
+      "step": 80,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours240-0.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 30,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours240-32.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 31,
+      "step": 32,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours240-48.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 32,
+      "step": 48,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/handover_mic_4300006-ours240-80.webp": {
+      "source": "figures/frames/qualitative_handover_mic_4300006.pdf",
+      "source_sha256": "babd2bb3df1d58185b19e2840e16812a631ec9776753458d63aff7dad5993329",
+      "xref": 33,
+      "step": 80,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-rt-0.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-rt-48.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 14,
+      "step": 48,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-rt-112.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 15,
+      "step": 112,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-rt-159.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 16,
+      "step": 159,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-dense-0.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-dense-48.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 20,
+      "step": 48,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-dense-112.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 21,
+      "step": 112,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-dense-159.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 22,
+      "step": 159,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours-0.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours-48.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 25,
+      "step": 48,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours-112.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 26,
+      "step": 112,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours-159.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 27,
+      "step": 159,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours240-0.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 30,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours240-48.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 31,
+      "step": 48,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours240-112.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 32,
+      "step": 112,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/put_bottles_dustbin_4300006-ours240-159.webp": {
+      "source": "figures/frames/qualitative_put_bottles_dustbin_4300006.pdf",
+      "source_sha256": "69762bcb12976b5067add8cf6813ee0adc5d4143c1bcfedef972011943b50377",
+      "xref": 33,
+      "step": 159,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-rt-0.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 13,
+      "step": 0,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-rt-64.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 14,
+      "step": 64,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-rt-128.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 15,
+      "step": 128,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-rt-195.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 16,
+      "step": 195,
+      "checkpoint_sha256": "209ab4d6f897276633e4d0f36e6b0c573c4938cf0df99d974b05e754ab92340f",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-dense-0.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 19,
+      "step": 0,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-dense-64.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 20,
+      "step": 64,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-dense-128.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 21,
+      "step": 128,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-dense-195.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 22,
+      "step": 195,
+      "checkpoint_sha256": "af5157fd445cc81841d08faa046f2f6ad0e1d6318621b257036fd9447f3dfcb7",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours-0.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 24,
+      "step": 0,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours-64.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 25,
+      "step": 64,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours-128.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 26,
+      "step": 128,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours-195.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 27,
+      "step": 195,
+      "checkpoint_sha256": "7ddcf822b06c458c400b2d0ac76178a4dc7b70e7bc106638cf72b0d487fb668b",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours240-0.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 30,
+      "step": 0,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours240-64.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 31,
+      "step": 64,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours240-128.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 32,
+      "step": 128,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rollouts/blocks_ranking_size_4300004-ours240-195.webp": {
+      "source": "figures/frames/qualitative_blocks_ranking_size_4300004.pdf",
+      "source_sha256": "6cb04c5537d478b2c179852fe2b41425008b35fc285720eea959c133ace59cf3",
+      "xref": 33,
+      "step": 195,
+      "checkpoint_sha256": "fc0fbaf21999eb44868cdf06bb5c15a20dab6258c642ae5490842e5e374656d5",
+      "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
+    },
+    "assets/rare-paper.pdf": {
+      "source": "Compiled arxiv.tex (author preprint)",
+      "source_sha256": "013a050f092eb0d0909928516db9178577147f109ca6fdab3b5087642ca233a7",
+      "processing": "Unmodified compiled author preprint, including supplement"
+    }
+  }
+}

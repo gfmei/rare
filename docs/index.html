@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6250c9">
+  <title>RARE · Action-aware visual steering for world-action models</title>
+  <meta name="description" content="RARE makes visual tokens more informative for robot actions through instruction-conditioned encoder steering and relevance supervision. Evaluated across all 50 RoboTwin 2.0 tasks.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RARE: Action-aware visual steering for world-action models">
+  <meta property="og:description" content="Teach a world-action model where to look. More informative visual tokens, with the same token budget.">
+  <meta property="og:url" content="https://gfmei.github.io/rare/">
+  <meta property="og:image" content="https://gfmei.github.io/rare/assets/figures/teaser.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gfmei.github.io/rare/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scenes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="RARE home"><img src="assets/favicon.svg" alt="" width="27" height="27">RARE</a>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#rollouts">Rollouts</a><a href="#citation">Citation</a></div>
+      <a class="nav-paper" href="assets/rare-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="paper-title">
+      <p class="eyebrow hero-label"><span>RARE</span> ROBOT LEARNING · PREPRINT 2026</p>
+      <h1 id="paper-title"><span>Action-aware visual steering</span><br>for world-action models</h1>
+      <p class="hero-summary">Make every visual token more useful for the instructed action.</p>
+      <div class="authors" aria-label="Authors">
+        <span>Guofeng Mei<sup>1</sup></span><span>Zanxi Ruan<sup>2</sup></span><span>Qinfeng Xiao<sup>3</sup></span><span>Jaime Corsetti<sup>1</sup></span>
+        <span>Chenhan Jiang<sup>4</sup></span><span>Marco Cristani<sup>2,5</sup></span><span>Yiming Wang<sup>1</sup></span><span>Fabio Poiesi<sup>1</sup></span>
+      </div>
+      <p class="affiliations"><span><sup>1</sup> Fondazione Bruno Kessler</span><span><sup>2</sup> University of Verona</span><span><sup>3</sup> Tencent</span><span><sup>4</sup> The Hong Kong University of Science and Technology</span><span><sup>5</sup> Reykjavík University</span></p>
+      <div class="hero-actions">
+        <a class="button primary" href="assets/rare-paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5m-5 4h5"/></svg>Paper &amp; supplement</a>
+        <a class="button" href="https://github.com/gfmei/rare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
+        <a class="button" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5C5 5 3 8 3 12v6h7v-7H4m16-6c-4 0-6 3-6 7v6h7v-7h-6"/></svg>BibTeX</a>
+      </div>
+      <div class="institution-logos" aria-label="Author institutions">
+        <img src="assets/logos/fbk.webp" alt="Fondazione Bruno Kessler" width="126" height="43">
+        <img src="assets/logos/verona.webp" alt="University of Verona" width="145" height="43">
+        <img src="assets/logos/tencent.webp" alt="Tencent" width="116" height="43">
+        <img src="assets/logos/hkust.webp" alt="The Hong Kong University of Science and Technology" width="150" height="43">
+        <img src="assets/logos/reykjavik.webp" alt="Reykjavík University" width="165" height="43">
+      </div>
+    </section>
+
+    <section class="container teaser-section" aria-label="Research overview">
+      <figure class="teaser">
+        <a href="assets/figures/teaser.webp" target="_blank" rel="noopener" aria-label="View the research overview at full size"><img src="assets/figures/teaser.webp" width="2400" height="668" fetchpriority="high" alt="RARE steers a frozen visual encoder using language instructions. Demonstration-derived latent change supervises relevance during training. Matched success improves at all four future-token budgets."></a>
+        <figcaption><strong>Better tokens, same budget.</strong> Instructions steer intermediate visual features; demonstration-derived relevance teaches the model where to steer.</figcaption>
+      </figure>
+      <div class="highlights">
+        <div><strong>+4.3<span> pts</span></strong><p>Mean success at 24 future tokens<br><span>vs. matched unsteered fine-tuning</span></p></div>
+        <div><strong>60<span>% fewer</span></strong><p>Future tokens for 80.8% mean success<br><span>RARE at 24 vs. the baseline at 60</span></p></div>
+        <div><strong>+0.4<span>% FLOPs</span></strong><p>Steering overhead at 60 future tokens<br><span>with the prediction schedule unchanged</span></p></div>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <p class="eyebrow">THE IDEA</p><h2 id="abstract-title">Let the action inform visual encoding.</h2>
+        <p class="lead">A frozen visual encoder sees the scene. But does it preserve what matters for the robot’s next action?</p>
+        <p>World-action models (WAMs) couple future visual prediction with robot control, but often encode the current observation with a frozen, instruction-independent visual encoder. Action instruction conditioning interprets the resulting tokens but does not adapt the encoder’s intermediate representations to the action.</p>
+        <p>We introduce <strong>RARE</strong>—<strong>R</strong>elevance-supervised <strong>A</strong>ction-aware <strong>R</strong>otation of <strong>E</strong>ncoder features. Bounded rotations driven by instruction and region context adapt these features while preserving the WAM’s token count and prediction schedule. An attention module allocates feature updates and predicts relevance, supervised by observed visual change and the policy’s action-loss sensitivity.</p>
+        <p>At deployment, RARE uses only <strong>current images and the instruction</strong>, with no future frames or backward pass. Across all 50 RoboTwin 2.0 tasks, it outperforms matched unsteered fine-tuning at every evaluated future-token budget.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2 id="method-title">Small rotations.<br>More informative features.</h2></div><p>Steer the current observation inside the frozen encoder. Preserve its spatial grid, feature norms, and number of output tokens.</p></div>
+      <figure class="framework"><a href="assets/figures/overview.webp" target="_blank" rel="noopener" aria-label="View the full method diagram"><img src="assets/figures/overview.webp" alt="RARE architecture: instruction and superpixel region context condition steering modules between frozen encoder blocks. Steered tokens feed the video and action experts. Training supervises attention with observed-change and detached action-sensitivity targets." width="2400" height="906" loading="lazy"></a><figcaption>The deployment path is shown above; demonstration-derived supervision is used only during training. <a href="assets/figures/overview.webp" target="_blank" rel="noopener">View full size</a></figcaption></figure>
+      <div class="method-details">
+        <article><span class="mini-label purple">ENCODER STEERING</span><h3>Condition on the instruction.</h3><p>Cross-attention reads instruction embeddings and camera-local region descriptors. Bounded feature rotations adjust intermediate representations in place, while visual prompts carry useful context into later modules.</p></article>
+        <article><span class="mini-label pink">RELEVANCE SUPERVISION</span><h3>Learn where to steer.</h3><p>Observed changes in demonstrations and detached action-loss sensitivity provide complementary training targets. The same attention predicts relevance and allocates steering, without manual relevance labels.</p></article>
+        <article><span class="mini-label gold">DEPLOYMENT</span><h3>Run once per policy step.</h3><p>Steering uses the current scene and instruction outside the denoising loop. The original prediction schedule stays intact, and no future observation or inference-time gradient is required.</p></article>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2 id="results-title">Stronger under a tighter budget.</h2></div><p>Matched comparisons on all 50 RoboTwin 2.0 tasks. Each configuration covers 100 episodes per task in both clean and randomized settings.</p></div>
+        <div class="results-layout">
+          <div class="chart-panel">
+            <div class="chart-toolbar"><h3>Success rate</h3><div class="segmented js-controls" role="group" aria-label="Evaluation setting"><button type="button" data-metric="mean" aria-pressed="true">Mean</button><button type="button" data-metric="clean" aria-pressed="false">Clean</button><button type="button" data-metric="randomized" aria-pressed="false">Randomized</button></div></div>
+            <div class="chart-legend"><span><i class="legend-rare"></i>RARE</span><span><i class="legend-baseline"></i>EfficientWAM, fine-tuned</span></div>
+            <div id="results-chart" class="results-chart" aria-live="polite"></div>
+            <noscript><p>The complete matched results are available in the table below.</p></noscript>
+            <p class="chart-footnote">Future-token budgets include both future latent times. Baseline and RARE use the same schedule at each budget.</p>
+          </div>
+          <aside class="result-callout"><span class="mini-label purple">AT 24 FUTURE TOKENS</span><p class="big-gain">+4.3<span>percentage points</span></p><p>RARE reaches <strong>80.8% mean success</strong>, matching the fine-tuned baseline with 60 future tokens.</p><div class="callout-divider"></div><p class="small">At 60 tokens, steering adds 5.8 GFLOPs per policy step. A800 latency changes from 240.5 to 264.1 ms; peak memory remains 17.1 GiB.</p></aside>
+        </div>
+        <details class="results-table" open><summary>Full matched results</summary><div class="table-scroll" role="region" aria-label="Matched results table" tabindex="0"><table><caption>Success rates (%), as reported in the paper. Gains are in percentage points.</caption><thead><tr><th scope="col">Future tokens</th><th scope="col">Model</th><th scope="col">Clean</th><th scope="col">Randomized</th><th scope="col">Mean</th><th scope="col">Mean gain</th></tr></thead><tbody>
+          <tr><th scope="row" rowspan="2">24</th><td>EfficientWAM, fine-tuned</td><td>77.3</td><td>75.7</td><td>76.5</td><td>—</td></tr><tr class="ours"><td>+ RARE</td><td>81.9</td><td>79.7</td><td>80.8</td><td>+4.3</td></tr>
+          <tr><th scope="row" rowspan="2">60</th><td>EfficientWAM, fine-tuned</td><td>82.7</td><td>78.8</td><td>80.8</td><td>—</td></tr><tr class="ours"><td>+ RARE</td><td>83.5</td><td>80.5</td><td>82.0</td><td>+1.3</td></tr>
+          <tr><th scope="row" rowspan="2">112</th><td>EfficientWAM, fine-tuned</td><td>83.4</td><td>81.6</td><td>82.5</td><td>—</td></tr><tr class="ours"><td>+ RARE</td><td>84.1</td><td>84.1</td><td>84.1</td><td>+1.6</td></tr>
+          <tr><th scope="row" rowspan="2">240</th><td>EfficientWAM, fine-tuned</td><td>83.5</td><td>83.9</td><td>83.7</td><td>—</td></tr><tr class="ours"><td>+ RARE</td><td>84.7</td><td>85.2</td><td>85.0</td><td>+1.3</td></tr>
+        </tbody></table></div><p class="small table-note">Gains are computed before rounding; the 240-token RARE row preserves the author-reported aggregates. Video/action denoising schedules are [2, 10] at 24, 60 and 112 tokens, and [10, 10] at 240 tokens. These are single-run results, not estimates across independent training seeds.</p></details>
+        <div class="protocol"><div><strong>50</strong><span>manipulation tasks</span></div><div><strong>27,244</strong><span>accepted demonstrations</span></div><div><strong>10,000</strong><span>episodes per configuration</span></div><div><strong>80,000</strong><span>RARE training updates</span></div></div>
+        <p class="small protocol-note">Complete official corpus: 27,500 raw demonstrations, with 256 excluded by the official joint-magnitude validation rule. All valid temporal windows are used. Evaluation follows the unseen instruction split; scene filtering makes model comparisons unpaired.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="rollouts" aria-labelledby="rollouts-title">
+      <div class="section-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h2 id="rollouts-title">From instruction to action.</h2></div><p>Explore recorded keyframes from randomized scenes. Both models receive the same instruction and scene seed in each visualization rerun.</p></div>
+      <div class="rollout-viewer">
+        <div class="rollout-toolbar js-controls"><label for="scene-select">Task<select id="scene-select"><option value="place_empty_cup_4300000">Place the cup</option><option value="stamp_seal_4300006">Stamp the seal</option><option value="scan_object_4300090">Scan the object</option><option value="handover_mic_4300006">Hand over the microphone</option><option value="put_bottles_dustbin_4300006">Put bottles in the bin</option><option value="blocks_ranking_size_4300004">Rank blocks by size</option></select></label><div><span class="control-label">Future-token budget</span><div class="segmented" role="group" aria-label="Rollout future-token budget"><button type="button" data-budget="60" aria-pressed="true">60 tokens</button><button type="button" data-budget="240" aria-pressed="false">240 tokens</button></div></div></div>
+        <p id="scene-instruction" class="instruction">“Place the handheld round blue cup onto the light gray coaster.”</p>
+        <div class="rollout-pair">
+          <figure><div class="rollout-label"><h3>EfficientWAM <span>released</span></h3><span id="baseline-outcome" class="outcome failure">Step limit · t = 499</span></div><img id="baseline-frame" src="assets/rollouts/place_empty_cup_4300000-rt-32.webp" width="287" height="216" loading="lazy" alt="Released EfficientWAM, 60 tokens, place the cup at recorded step 32"><figcaption id="baseline-step">Recorded step t = 32</figcaption></figure>
+          <figure><div class="rollout-label"><h3 class="rare-text">RARE</h3><span id="rare-outcome" class="outcome success">Success · t = 45</span></div><img id="rare-frame" src="assets/rollouts/place_empty_cup_4300000-ours-32.webp" width="287" height="216" loading="lazy" alt="RARE, 60 tokens, place the cup at recorded step 32"><figcaption id="rare-step">Recorded step t = 32</figcaption></figure>
+        </div>
+        <div class="timeline js-controls"><label for="frame-slider">Recorded keyframe <output id="frame-output" for="frame-slider">t = 32</output></label><input id="frame-slider" type="range" min="0" max="3" value="2" step="1" aria-valuetext="Recorded step 32"><div id="frame-ticks" class="frame-ticks"><span>t = 0</span><span>t = 16</span><span>t = 32</span><span>t = 46</span></div></div>
+        <p id="scene-description" class="scene-description" aria-live="polite">At 60 tokens, RARE places the cup at t = 45. Released EfficientWAM reaches the step limit.</p>
+        <p class="small rollout-note">These are selected visualization reruns, not the aggregate benchmark. Outcome badges describe the full episode. Frames after an early success repeat the final observation. The released baselines here are distinct from the matched fine-tuning baselines above.</p>
+      </div>
+      <noscript><p>Enable JavaScript to switch tasks, budgets and recorded keyframes.</p></noscript>
+    </section>
+
+    <section class="section relevance-section" aria-labelledby="relevance-title">
+      <div class="container relevance-layout"><div><p class="eyebrow">WHERE STEERING ACTS</p><h2 id="relevance-title">Learning to anticipate<br>relevant regions.</h2><p>The relevance predicted from the current observation highlights regions that later change during the demonstration, including the robot arm and the area into which it moves.</p><p>The observed-change target uses recorded future frames during training. The deployed predictor uses only the current frame and instruction.</p><p class="small">Original paper visualizations. Head-camera views appear above the wrist-camera views. Darker cells indicate more mass relative to a uniform distribution within each camera.</p></div><figure class="relevance-figure"><div class="relevance-grid"><h3>Hand over a block</h3><h3>Stack three bowls</h3><div><span>Predicted</span><img src="assets/figures/handover-predicted.webp" alt="Predicted relevance for handover block from the current observation" width="400" height="480" loading="lazy"></div><div><span>Observed change</span><img src="assets/figures/handover-observed.webp" alt="Observed-change training target for handover block" width="400" height="480" loading="lazy"></div><div><span>Predicted</span><img src="assets/figures/bowls-predicted.webp" alt="Predicted relevance for stack bowls from the current observation" width="400" height="480" loading="lazy"></div><div><span>Observed change</span><img src="assets/figures/bowls-observed.webp" alt="Observed-change training target for stack bowls" width="400" height="480" loading="lazy"></div></div><figcaption class="color-scale"><span>Relative to uniform</span><div><img src="assets/figures/relevance-scale.webp" width="800" height="18" alt="Blue scale from 0 to 2.5 times uniform mass"><div><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span></div></div></figcaption></figure></div>
+    </section>
+
+    <section class="section container citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="section-heading"><div><p class="eyebrow">CITATION</p><h2 id="citation-title">Building on this work?</h2></div><div class="citation-actions"><a href="citation.bib" download>Download .bib</a><button type="button" class="button js-controls" id="copy-citation">Copy BibTeX</button></div></div>
+      <div class="citation-box"><pre><code id="bibtex">@misc{mei2026rare,
+  title = {Action-aware visual steering for world-action models},
+  author = {Mei, Guofeng and Ruan, Zanxi and Xiao, Qinfeng and
+            Corsetti, Jaime and Jiang, Chenhan and Cristani, Marco and
+            Wang, Yiming and Poiesi, Fabio},
+  year = {2026},
+  note = {Preprint}
+}</code></pre></div><p id="copy-status" role="status" class="copy-status"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="#">RARE</a><p>Action-aware visual steering for world-action models</p><a href="https://github.com/gfmei/rare" target="_blank" rel="noopener">Project on GitHub</a></div></footer>
+</body>
+</html>
