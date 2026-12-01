@@ -65,11 +65,6 @@
       "source_sha256": "89678cee322b67eae951574a76772a5b8e7223a796d9aed332e5459d98794f2b",
       "processing": "Transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP"
     },
-    "assets/logos/tencent.webp": {
-      "source": "figures/affiliations/tencent.png",
-      "source_sha256": "5f2c7ae33573b9d313298578c503c1772dea6571860dbfd483641b13164de173",
-      "processing": "Transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP"
-    },
     "assets/rollouts/place_empty_cup_4300000-rt-0.webp": {
       "source": "figures/frames/qualitative.pdf",
       "source_sha256": "a019ef5f7ed733a8c832e8ecd6a94a2ece31d336138138160925610af3a823fe",
@@ -840,8 +835,15 @@
     },
     "assets/rare-paper.pdf": {
       "source": "Compiled arxiv.tex (author preprint)",
-      "source_sha256": "013a050f092eb0d0909928516db9178577147f109ca6fdab3b5087642ca233a7",
-      "processing": "Unmodified compiled author preprint, including supplement"
+      "source_sha256": "1ca3ca266e79b476bd5a4f0af9e3f5efe05a924e05d868969b845b12db99903b",
+      "processing": "Compiled arxiv.tex with author-corrected PolyU affiliation and logo, including supplement"
+    },
+    "assets/logos/polyu.webp": {
+      "source": "figures/affiliations/polyu.png",
+      "source_sha256": "2859ea619487fff85b45711eafbe1e5fe4738ee4fc773457f7d8bc073b752a03",
+      "processing": "Author-provided PolyU artwork; transparent outer padding trimmed; resized preserving aspect ratio; lossless WebP",
+      "institution": "Hong Kong Polytechnic University",
+      "reference": "https://www.polyu.edu.hk/about-polyu/university-identity/"
     }
   }
 }

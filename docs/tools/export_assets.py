@@ -51,7 +51,7 @@ def main():
     render("relevance_panels.pdf", "figures/relevance-scale.webp", 800, page=12)
     for name in ("hkust", "reykjavik"):
         render(f"affiliations/{name}.pdf", f"logos/{name}.webp", 500, alpha=True)
-    for name in ("fbk", "verona", "tencent"):
+    for name in ("fbk", "verona", "polyu"):
         source = PAPER / f"figures/affiliations/{name}.png"
         destination = ASSETS / f"logos/{name}.webp"
         img = Image.open(source).convert("RGBA")

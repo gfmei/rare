@@ -34,7 +34,7 @@ All runtime asset paths are relative, so deployment under `/rare/` works without
 
 The source manuscript is the local `6a5754b400c83c7bb746dd2e` checkout. The website does not use the older SWAM README's v3 experiment table.
 
-- Title and authors: `main.tex` and `authors.tex`.
+- Title and authors: `main.tex` and `authors.tex`. Affiliation 3 (Qinfeng Xiao) is Hong Kong Polytechnic University, corrected by the author on 1 December 2026; the webpage, logo and downloadable PDF use this correction.
 - Method: `sec/0_abstract.tex`, `sec/1_intro.tex`, `sec/3_method.tex`.
 - Matched results: `tables/robotwin.tex`. Website table and chart preserve the paper's displayed values; gains were computed before rounding.
 - The 240-token RARE row uses `experiments/author_reported_240_131126.json`. Preserve its reported mean (85.0), rather than calculating additional precision from rounded clean/randomized rates. Do not assign historical rollout checkpoint identities to this aggregate row.
