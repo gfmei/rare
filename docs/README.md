@@ -29,6 +29,7 @@ All runtime asset paths are relative, so deployment under `/rare/` works without
 - `citation.bib`: downloadable preprint citation. Keep it synchronized with the citation displayed in `index.html`.
 - `assets/rare-paper.pdf`: 22-page author preprint with supplement, compiled from the manuscript on 1 December 2026. No arXiv identifier was supplied; the page links to this PDF rather than inventing one.
 - `assets/provenance.json`: original asset paths, SHA256 hashes, PDF page/image references and conversion details.
+- The PDF title block includes the clickable contact email `gmei@fbk.eu` and project URL `https://gfmei.github.io/rare/`, synchronized with the Overleaf preprint.
 
 ## Research sources and distinctions
 

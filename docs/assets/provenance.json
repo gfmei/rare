@@ -835,8 +835,8 @@
     },
     "assets/rare-paper.pdf": {
       "source": "Compiled arxiv.tex (author preprint)",
-      "source_sha256": "1ca3ca266e79b476bd5a4f0af9e3f5efe05a924e05d868969b845b12db99903b",
-      "processing": "Compiled arxiv.tex with author-corrected PolyU affiliation and logo, including supplement"
+      "source_sha256": "bc5fc9562fb6020e13cd269b1de14e5a6d720268602a245c0e6031bf16643349",
+      "processing": "Compiled arxiv.tex with corrected PolyU affiliation, clickable contact email and project page, including supplement"
     },
     "assets/logos/polyu.webp": {
       "source": "figures/affiliations/polyu.png",
