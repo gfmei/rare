@@ -2,7 +2,7 @@
 
 Guofeng Mei, Zanxi Ruan, Qinfeng Xiao, Jaime Corsetti, Chenhan Jiang, Marco Cristani, Yiming Wang, Fabio Poiesi
 
-**[Project website](https://gfmei.github.io/rare/)** · **[Paper and supplement](https://gfmei.github.io/rare/assets/rare-paper.pdf)**
+**[Project website](https://gfmei.github.io/rare/)** · **[Paper and supplement](https://gfmei.github.io/rare/assets/rare-paper.pdf)** · **[Video](https://gfmei.github.io/rare/#video)**
 
 RARE (Relevance-supervised Action-aware Rotation of Encoder features) makes visual tokens more informative for the instructed action. Instruction-conditioned, bounded feature rotations adapt a frozen visual encoder while retaining its spatial grid and token count. Demonstration-derived observed-change and action-sensitivity targets teach where to steer.
 

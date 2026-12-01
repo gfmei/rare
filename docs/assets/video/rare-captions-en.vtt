@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00.400 --> 00:03.661
+RARE: action-aware visual steering for world-action models.
+
+00:05.650 --> 00:08.031
+A robot is asked to pick up the red block,
+
+00:08.031 --> 00:11.150
+pass it to its other arm, and place it on the blue pad.
+
+00:11.250 --> 00:16.237
+Done. Now let's rewind to an early moment, and look at how the robot decides what to do.
+
+00:16.333 --> 00:21.018
+A world-action model thinks ahead before it moves: it encodes the camera views,
+
+00:21.018 --> 00:24.991
+predicts how the scene will change, and generates actions to match.
+
+00:25.833 --> 00:30.416
+Imagining is expensive, so efficient models keep few tokens:
+
+00:30.416 --> 00:35.686
+a frozen video encoder turns three camera views into just 120 tokens,
+
+00:35.783 --> 00:39.994
+and the imagined future gets 240, 60, or even 24.
+
+00:40.933 --> 00:46.343
+But the encoder never reads the instruction. Ask for the red block or anything else:
+
+00:46.343 --> 00:50.143
+the tokens stay exactly the same. They are action-agnostic.
+
+00:50.833 --> 00:52.504
+This is what RARE addresses:
+
+00:52.504 --> 00:57.455
+with a fixed token budget, can the instructed action shape what each token encodes?
+
+00:58.450 --> 00:59.972
+Two things make this hard:
+
+00:59.972 --> 01:05.183
+the world model expects these exact features, and nothing labels which parts of the image
+
+01:05.183 --> 01:05.593
+matter.
+
+01:05.683 --> 01:11.087
+Our answer is RARE: relevance-supervised, action-aware rotation of encoder features.
+
+01:11.183 --> 01:16.208
+It lets the instruction steer the encoder's features, and learns from demonstrations
+
+01:16.208 --> 01:20.635
+where to steer. Next: how it steers, how it learns where, and the results.
+
+01:21.683 --> 01:25.687
+Part two: how RARE steers. First, how to change features safely.
+
+01:25.687 --> 01:30.316
+We insert small steering modules between the frozen blocks of the encoder.
+
+01:30.400 --> 01:35.341
+Which change is safe? A feature's direction says what the model sees; its length,
+
+01:35.341 --> 01:38.329
+mostly how strongly. So RARE only turns features,
+
+01:38.329 --> 01:42.903
+shifting their emphasis towards the instruction without making them louder.
+
+01:43.416 --> 01:44.781
+Take one feature, x.
+
+01:44.781 --> 01:50.309
+The module reads the instruction and the scene, and proposes an update vector, U.
+
+01:50.400 --> 01:55.591
+The component along x would only stretch x, so we drop it. We step along the rest,
+
+01:55.591 --> 02:00.275
+scaled by a gate ψ and a weight w, then scale back to the original length.
+
+02:00.383 --> 02:05.557
+So x turns into x′: same length, new direction, by a small, bounded angle.
+
+02:05.666 --> 02:10.265
+At the start the gate is zero, so training begins from the untouched encoder;
+
+02:10.265 --> 02:14.326
+and since each feature turns in place, the token grid never changes.
+
+02:15.183 --> 02:17.228
+How much should each feature turn?
+
+02:17.228 --> 02:21.017
+Only some patches matter, so each position gets its own weight.
+
+02:21.017 --> 02:24.926
+To locate things, the module also reads superpixel region tokens.
+
+02:25.283 --> 02:31.047
+Attention to the instruction is pooled within each superpixel, so each object is steered
+
+02:31.047 --> 02:36.745
+as a whole, and a TF-IDF style correction keeps small regions from being drowned out by
+
+02:36.745 --> 02:37.465
+large ones.
+
+02:37.550 --> 02:39.828
+This sets a bounded steering weight w.
+
+02:39.828 --> 02:44.922
+The most attended features are also passed on, as visual prompts, to the next module.
+
+02:46.067 --> 02:48.248
+Part three: where should steering act?
+
+02:48.248 --> 02:52.093
+Nobody labels relevance, but demonstrations show what happens next.
+
+02:52.184 --> 02:57.287
+During training only, the current frame and eight recorded future frames pass through the
+
+02:57.287 --> 02:58.434
+same frozen encoder,
+
+02:58.517 --> 03:02.353
+giving one latent for the current frame, X, and two for the future,
+
+03:02.353 --> 03:04.129
+Z_F, on the same grid of cells.
+
+03:04.217 --> 03:09.185
+For each cell, the mean absolute difference between future and current, over the channels,
+
+03:09.185 --> 03:11.890
+measures how much that part of the scene changed.
+
+03:11.984 --> 03:15.554
+Squaring makes large motions stand out from small flicker.
+
+03:15.554 --> 03:20.972
+Averaging over the two future latents and the cells of each token gives one change score
+
+03:20.972 --> 03:21.588
+per token.
+
+03:21.684 --> 03:25.672
+Normalized within each camera, with a little uniform mass mixed in,
+
+03:25.672 --> 03:27.755
+this is the observed-change target.
+
+03:27.755 --> 03:31.267
+It lights up the gripper and the block it is about to move.
+
+03:31.350 --> 03:34.743
+Change can miss what stays still, like a destination.
+
+03:34.743 --> 03:39.482
+So a second target asks which tokens the action loss is most sensitive to:
+
+03:39.482 --> 03:40.827
+gradient times input.
+
+03:40.917 --> 03:46.236
+The steering attention predicts a relevance map p̂, and a KL loss pulls it towards both
+
+03:46.236 --> 03:49.843
+targets, training the attention from the very first update.
+
+03:49.934 --> 03:53.781
+At test time, RARE needs only the current images and the instruction.
+
+03:54.917 --> 04:00.404
+Part four: cost and results. Steering trains first, then together with the world model;
+
+04:00.404 --> 04:03.936
+the baseline gets the same fine-tuning without steering.
+
+04:04.534 --> 04:09.480
+Steering runs once per action chunk, outside the denoising loop:
+
+04:09.480 --> 04:14.581
+about 0.4% more compute, 10% more latency, same tokens and memory.
+
+04:15.717 --> 04:23.297
+On all 50 RoboTwin tasks, RARE beats the matched baseline at every future-token budget:
+
+04:23.297 --> 04:27.916
+by 1.3 points at 60 and 240 tokens, and by 4.3 at 24.
+
+04:28.000 --> 04:33.402
+The gain is largest where tokens are scarcest. With 24 future tokens,
+
+04:33.402 --> 04:39.353
+RARE matches the baseline with 60; with 112, it beats the baseline with 240.
+
+04:39.450 --> 04:40.897
+This fits the motivation:
+
+04:40.897 --> 04:45.470
+the fewer the future tokens, the more depends on what the current tokens carry.
+
+04:46.517 --> 04:50.992
+And from the current frame alone, its learned relevance highlights the regions that are
+
+04:50.992 --> 04:51.815
+about to change.
+
+04:52.850 --> 04:56.236
+Here is one evaluation episode with 60 future tokens:
+
+04:56.236 --> 04:59.494
+pick up the seal and press it on the indigo square.
+
+04:59.583 --> 05:04.938
+The released baseline moves its left arm away from the seal and runs out of time.
+
+05:04.938 --> 05:08.045
+RARE grasps the seal and presses it at step 44.
+
+05:08.133 --> 05:12.968
+Their imagined futures differ too: the baseline's has its arm on the wrong side;
+
+05:12.968 --> 05:15.748
+RARE's has it on the seal, next to the target.
+
+05:17.283 --> 05:20.150
+To recap: RARE only turns encoder features,
+
+05:20.150 --> 05:23.950
+within a bound, so the world model keeps familiar inputs;
+
+05:23.950 --> 05:28.216
+it steers each region by how much it matters to the instruction;
+
+05:28.216 --> 05:32.949
+and it learns where to steer from demonstrations. With the same tokens,
+
+05:32.949 --> 05:34.949
+success rises at every budget.
+
+05:36.083 --> 05:41.629
+Efficient world-action models save compute with fewer tokens. RARE makes each token count.

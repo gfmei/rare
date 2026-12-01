@@ -1,0 +1,27 @@
+{
+  "RARE_action_aware_visual_steering.mp4": {
+    "source": "RARE_action_aware_visual_steering.mp4",
+    "source_sha256": "e5e9d916684562068ad4865a3f39630b4b70bf5beed793c605ab3ee9adf0eb45",
+    "sha256": "e5e9d916684562068ad4865a3f39630b4b70bf5beed793c605ab3ee9adf0eb45",
+    "processing": "Author-provided project-page video copied byte-for-byte; no re-encoding.",
+    "duration_seconds": 348.616667,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": 60,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "size_bytes": 36667149
+  },
+  "rare-video-poster.jpg": {
+    "source": "RARE_action_aware_visual_steering.mp4",
+    "source_sha256": "e5e9d916684562068ad4865a3f39630b4b70bf5beed793c605ab3ee9adf0eb45",
+    "sha256": "4be57cf7220b1bdcc5d186edb00c372cd8259ffb2aff1a2a745a2dc95b3288fc",
+    "processing": "Frame at 3 seconds, resized to 1280 \u00d7 720, JPEG quality 2; no content edits."
+  },
+  "rare-captions-en.vtt": {
+    "source": "transcript_captions.srt",
+    "source_sha256": "570b1df6a76f44af4bdc6ca9527b62cdbe6ff67e1c2285064ce2f5e7f839bcd5",
+    "sha256": "6c1278ea74300485cbbfa5d7e7f68043a25e93f0b65f4c8e0a4a77e8f11ec2f4",
+    "processing": "Existing author-provided English SRT captions converted to WebVTT with FFmpeg; text and timestamps retained."
+  }
+}

@@ -26,6 +26,7 @@ All runtime asset paths are relative, so deployment under `/rare/` works without
 - `styles.css`: responsive layout and the paper's purple visual identity.
 - `app.js`: result chart, task/budget/keyframe controls and BibTeX copy fallback.
 - `scenes.js`: six recorded visualization reruns, with checkpoint and outcome metadata.
+- `assets/video/`: the author-provided 1080p60 explainer video, a poster frame, optional English WebVTT captions, and a separate `provenance.json`. The original MP4 is copied without re-encoding; its H.264/AAC streams and fast-start layout are preserved. Playback starts on request (`preload="none"`, no autoplay), with native controls and inline mobile playback. The original video already includes burned-in captions, so the optional browser caption track is off by default.
 - `citation.bib`: downloadable preprint citation. Keep it synchronized with the citation displayed in `index.html`.
 - `assets/rare-paper.pdf`: 22-page author preprint with supplement, compiled from the manuscript on 1 December 2026. No arXiv identifier was supplied; the page links to this PDF rather than inventing one.
 - `assets/provenance.json`: original asset paths, SHA256 hashes, PDF page/image references and conversion details.
