@@ -2,9 +2,9 @@
 
 Static, responsive project page for **Action-aware visual steering for world-action models**.
 
-Public site: <https://gfmei.github.io/rare/> · Repository: <https://github.com/gfmei/rare>
+Public site: <https://tev-fbk.github.io/rare/> · Repository: <https://github.com/tev-fbk/rare>
 
-Organization mirror: <https://tev-fbk.github.io/rare/> · Repository: <https://github.com/tev-fbk/rare>
+Personal mirror: <https://gfmei.github.io/rare/> · Repository: <https://github.com/gfmei/rare>
 
 ## Preview
 
@@ -27,7 +27,7 @@ git push https://github.com/gfmei/rare.git main
 git push https://github.com/tev-fbk/rare.git main
 ```
 
-The original URL remains the canonical address and the project link embedded in the paper. Relative asset paths allow the organization mirror to serve the same files without changing the manuscript.
+The organization URL is the canonical address and the project link embedded in the paper, as requested on 2 December 2026. Relative asset paths allow both sites to serve the same files.
 
 All runtime asset paths are relative, so deployment under `/rare/` works without a build-time base path. To move the site, update the canonical URL, social preview URLs, and repository links in `index.html`.
 
@@ -42,9 +42,9 @@ All runtime asset paths are relative, so deployment under `/rare/` works without
 - `scenes.js`: six recorded visualization reruns, with checkpoint and outcome metadata.
 - `assets/video/`: the author-provided 1080p60 explainer video, a poster frame, optional English WebVTT captions, and a separate `provenance.json`. The original MP4 is copied without re-encoding; its H.264/AAC streams and fast-start layout are preserved. Playback starts on request (`preload="none"`, no autoplay), with native controls and inline mobile playback. The original video already includes burned-in captions, so the optional browser caption track is off by default.
 - `citation.bib`: downloadable preprint citation. Keep it synchronized with the citation displayed in `index.html`.
-- `assets/rare-paper.pdf`: 22-page author preprint with supplement, compiled from the manuscript on 1 December 2026. No arXiv identifier was supplied; the page links to this PDF rather than inventing one.
+- `assets/rare-paper.pdf`: 22-page author preprint with supplement, compiled from the clean arXiv sources on 2 December 2026. No arXiv identifier was supplied; the page links to this PDF rather than inventing one.
 - `assets/provenance.json`: original asset paths, SHA256 hashes, PDF page/image references and conversion details.
-- The PDF title block includes the clickable contact email `gmei@fbk.eu` and project URL `https://gfmei.github.io/rare/`, synchronized with the Overleaf preprint.
+- The PDF title block includes the clickable contact email `gmei@fbk.eu` and project URL `https://tev-fbk.github.io/rare/`, synchronized with the Overleaf preprint.
 
 ## Research sources and distinctions
 

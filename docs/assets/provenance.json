@@ -834,9 +834,10 @@
       "processing": "Original embedded RGB pixels, losslessly re-encoded; no retouching"
     },
     "assets/rare-paper.pdf": {
-      "source": "Compiled arxiv.tex (author preprint)",
-      "source_sha256": "bc5fc9562fb6020e13cd269b1de14e5a6d720268602a245c0e6031bf16643349",
-      "processing": "Compiled arxiv.tex with corrected PolyU affiliation, clickable contact email and project page, including supplement"
+      "source": "Clean arXiv main.tex, derived from the Overleaf preprint",
+      "source_commit": "f5d0bda",
+      "source_sha256": "da4cdbd15d90d8979287ebf9d3f6c81af773557046feb10f1fbc0ba944a3739a",
+      "processing": "Compiled with pdfLaTeX (TeX Live 2025); complete supplement, centered affiliation logos and clickable organization project URL. All 22 rendered pages match the updated Overleaf preprint."
     },
     "assets/logos/polyu.webp": {
       "source": "figures/affiliations/polyu.png",
