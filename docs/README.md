@@ -4,6 +4,8 @@ Static, responsive project page for **Action-aware visual steering for world-act
 
 Public site: <https://gfmei.github.io/rare/> · Repository: <https://github.com/gfmei/rare>
 
+Organization mirror: <https://tev-fbk.github.io/rare/> · Repository: <https://github.com/tev-fbk/rare>
+
 ## Preview
 
 From the repository root:
@@ -17,6 +19,15 @@ Open <http://localhost:8765/>. No package installation, build, external fonts, a
 ## Publishing
 
 GitHub Pages publishes `main` → `/docs` using its built-in branch deployment. In the repository's **Settings → Pages**, the publishing source is **Deploy from a branch**, with branch **main** and folder **/docs**. The `.nojekyll` file keeps the HTML, CSS, JavaScript and assets unchanged. No custom Actions workflow or additional token scope is needed. This follows the [official GitHub Pages publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+Both repositories publish the same `main` branch and `/docs` directory. Keep future website updates synchronized by pushing the same commit to both repositories (organization mirror requested on 2 December 2026):
+
+```bash
+git push https://github.com/gfmei/rare.git main
+git push https://github.com/tev-fbk/rare.git main
+```
+
+The original URL remains the canonical address and the project link embedded in the paper. Relative asset paths allow the organization mirror to serve the same files without changing the manuscript.
 
 All runtime asset paths are relative, so deployment under `/rare/` works without a build-time base path. To move the site, update the canonical URL, social preview URLs, and repository links in `index.html`.
 
