@@ -88,57 +88,48 @@
       <div class="reading-width">
         <p class="eyebrow">THE IDEA</p><h2 id="abstract-title">Let the action inform visual encoding.</h2>
         <p class="lead">A robot can see the scene. But does its image representation preserve what matters for the requested action?</p>
-        <p>A <strong>world-action model</strong> predicts future views of a scene together with the robot’s next actions. An <strong>image encoder</strong> first turns camera images into numerical features, or visual tokens, that the model can use.</p>
+        <p>A <strong>world-action model</strong> predicts future views of a scene together with the robot’s next actions. An <strong>image encoder</strong> first turns camera images into numerical features, or visual tokens, that the model can use. Our experiments use <a class="reference-cite" href="#ref-efficientwam" role="doc-biblioref">Efficient-WAM [1]</a> as the base model.</p>
         <p>In many such models, the encoder has fixed pretrained weights. The instruction helps the model interpret the resulting tokens, but does not change how the encoder processes the image.</p>
         <p><strong>RARE</strong> lets the instruction guide small, controlled adjustments inside this encoder. These adjustments change the information carried by the features, while preserving the number of tokens and prediction updates. Recorded demonstrations teach where those adjustments should act.</p>
-        <p>When the robot runs, RARE uses <strong>current images and the instruction</strong>. It needs no recorded future images or extra training calculations. Across all 50 RoboTwin 2.0 tasks, it outperforms the same model fine-tuned without these adjustments at every evaluated future-token budget.</p>
+        <p>When the robot runs, RARE uses <strong>current images and the instruction</strong>. It needs no recorded future images or extra training calculations. Across all 50 <a class="reference-cite" href="#ref-robotwin" role="doc-biblioref">RoboTwin 2.0 [2]</a> tasks, it outperforms the same model fine-tuned without these adjustments at every evaluated future-token budget.</p>
       </div>
     </section>
 
     <section class="section container" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2 id="method-title">From the camera view<br>to the next action.</h2></div><p>The instruction guides how RARE adjusts the image features before the model predicts the robot’s movement.</p></div>
-      <figure class="method-diagram" aria-describedby="method-caption">
-        <ol class="method-flow" aria-label="How RARE is used during robot control">
-          <li class="flow-card flow-input">
-            <p class="flow-label">WHAT THE ROBOT RECEIVES</p>
-            <h3>Current view and instruction</h3>
-            <img src="assets/rollouts/place_empty_cup_4300000-rt-0.webp" width="287" height="216" loading="lazy" alt="Initial camera view of the robot, blue cup and coaster before the demonstrated movement">
-            <blockquote>“Place the handheld round blue cup onto the light gray coaster.”</blockquote>
-          </li>
-          <li class="flow-card flow-steering">
-            <p class="flow-label">RARE</p>
-            <h3>Adjust the image features</h3>
-            <p>Use the instruction to guide small changes inside the image encoder. The encoder’s original weights stay fixed.</p>
-            <p class="flow-emphasis">Make the details needed for this task easier for the model to use.</p>
-            <p class="flow-invariant">Same number of visual tokens</p>
-          </li>
-          <li class="flow-card flow-action">
-            <p class="flow-label">WORLD-ACTION MODEL</p>
-            <h3>Predict and act</h3>
-            <p>Use the adjusted features, instruction and the robot’s current joint positions to predict what happens next.</p>
-            <ul class="flow-outputs">
-              <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="21" rx="3"/><circle cx="21" cy="11" r="2"/><path d="m5 23 7-8 5 5 4-4 6 7"/></svg><span>Future views of the scene</span></li>
-              <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28h20M10 28v-6l7-9-5-6M13 6l9-2 4 5-2 4M22 4l-3 7 5 2"/><circle cx="10" cy="22" r="3"/><circle cx="17" cy="13" r="3"/></svg><span>The robot’s next movement</span></li>
-            </ul>
-            <p class="flow-repeat">Move, observe again, repeat.</p>
-          </li>
-        </ol>
-        <figcaption id="method-caption">The image is a recorded example from the cup-placement task. RARE adjusts the representation of the current view; it does not add visual tokens or prediction updates.</figcaption>
+      <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2 id="method-title">Small rotations.<br>More informative features.</h2></div><p>RARE adapts image features inside the encoder, keeping its original weights fixed. The diagram shows how the instruction guides these changes and how demonstrations teach where to apply them.</p></div>
+      <figure class="framework" aria-describedby="method-caption">
+        <a href="assets/figures/overview.webp" target="_blank" rel="noopener" aria-label="Open the original method diagram at full size"><img src="assets/figures/overview.webp" alt="RARE architecture. Panels (a) and (b) combine the instruction and image regions to steer a frozen encoder before future and action prediction. Panel (c) trains relevance with observed changes and action sensitivity; panel (d) trains future prediction. The right inset shows attention, feature rotation and visual prompts. Each component is explained below." width="2400" height="906" loading="lazy"></a>
+        <figcaption id="method-caption"><strong>RARE overview.</strong> Read the upper path from left to right: current images and the instruction guide the encoder, then the world-action model predicts future scene features and robot actions. The lower path supplies training targets from demonstrations. The inset expands one steering module. <a href="assets/figures/overview.webp" target="_blank" rel="noopener">View full size</a></figcaption>
       </figure>
-      <aside class="method-training" aria-labelledby="training-title">
-        <div class="training-heading"><p class="flow-label">DURING TRAINING</p><h3 id="training-title">Demonstrations teach where to adjust.</h3></div>
-        <div class="training-cues">
-          <p><strong>Where does the scene change?</strong> Compare image features from current and later demonstration frames to find changing areas.</p>
-          <p><strong>Which features matter for the action?</strong> Measure which image features affect how closely the predicted action matches the demonstration.</p>
-        </div>
-        <p class="training-runtime">These two signals guide training. They are not computed when the robot runs, so RARE needs no recorded future images or extra training calculations during control.</p>
+      <div class="method-guide" aria-label="Explanation of the diagram panels">
+        <article>
+          <h3>(a) Steering context</h3>
+          <p>The current image (<var>o</var><sub>t</sub>) is divided into small regions of similar pixels, called <strong>superpixels</strong>. Each region descriptor records its appearance, position and size. The text encoder (“Text Enc.”) represents the instruction as numbers (<var>u</var>). Learned mappings (<var>φ</var>) put the instruction and region descriptors into a shared format, forming the steering context <var>C</var>.</p>
+        </article>
+        <article>
+          <h3>(b) Instruction-conditioned steering</h3>
+          <p>Steering modules (<var>S</var><sub>ℓ</sub>) sit between blocks of the image encoder (<var>E</var>). Each module makes a bounded rotation of a feature: its direction changes, while its magnitude and image position stay fixed. “Frozen” means the original encoder weights are not trained. The resulting tokens (<var>z</var>), instruction and robot joint positions (<var>q</var><sub>t</sub>) enter the world-action model (WAM). Its <strong>video expert</strong> predicts future scene features; its <strong>action expert</strong> predicts robot movements.</p>
+        </article>
+        <article>
+          <h3>(c) Action-aware relevance supervision</h3>
+          <p>Two signals teach the model where to steer. <strong>Observed change</strong> (<var>e</var><sub>j</sub>) compares encoded current and future demonstration images to form a target map (<var>p</var><sup>chg</sup>). <strong>Action sensitivity</strong> measures how the action-prediction error depends on the image features, forming a second target (<var>p</var><sup>act</sup>). The predicted relevance map (<var>p̂</var>) is trained to match these targets. “KL” denotes Kullback–Leibler divergence, a measure of mismatch between the maps; their combined penalty is the relevance loss (<var>ℒ</var><sub>rel</sub>).</p>
+        </article>
+        <article>
+          <h3>(d) Future loss</h3>
+          <p>The same frozen encoder turns recorded future images (<var>Y</var><sub>F</sub>) into target features (<var>Z</var><sub>F</sub>); <var>X</var> denotes the encoded current image. The future loss (<var>ℒ</var><sub>fut</sub>) trains the video expert to predict these future features. Alongside it, the action loss (<var>ℒ</var><sub>act</sub>) trains the action expert from demonstrated movements. Hats mark model predictions, such as future features <var>Ẑ</var><sub>F</sub> and actions <var>Â</var>.</p>
+        </article>
+      </div>
+      <aside class="method-inset" aria-labelledby="inset-title">
+        <h3 id="inset-title">Inside a steering module</h3>
+        <p>In the right inset, each image feature (<var>x</var>) is a <strong>query</strong> compared with context entries called <strong>keys</strong>. The colored grid shows their attention weights: how strongly each feature uses each context entry. This attention guides the rotation from <var>x</var> to <var>x′</var>, allocates steering across image regions, and produces the relevance prediction.</p>
+        <p><strong>Visual prompts</strong> (<var>P</var><sub>ℓ</sub>) are the updated image features with the strongest attention to the instruction. Up to <var>k</var><sub>p</sub> of them are passed to the next module as extra context (<var>C</var><sub>ℓ</sub>). They remain inside the encoder; the number of tokens sent to the world-action model stays unchanged.</p>
+        <p class="method-training-note"><strong>Training versus deployment.</strong> The gradient symbol <var>∇</var><sub>z</sub><var>ℒ</var><sub>act</sub> measures how action error changes with the image features. “sg” means stop-gradient: this signal is held fixed as a training target. Recorded future images, relevance targets and gradient calculations are used only during training. During robot control, the steered encoder runs once per action chunk using current images and the instruction.</p>
       </aside>
-      <p class="method-reference"><strong>References:</strong> The full architecture and equations are in <a href="assets/rare-paper.pdf" target="_blank" rel="noopener">our paper, Section 3</a>. Our experiments build on <a href="https://arxiv.org/abs/2606.10040" target="_blank" rel="noopener">Li et al., Efficient-WAM (2026)</a>, the world-action model used in the comparisons below.</p>
     </section>
 
     <section class="section results-section" id="results" aria-labelledby="results-title">
       <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2 id="results-title">Stronger under a tighter budget.</h2></div><p>Matched comparisons on all 50 <a href="https://arxiv.org/abs/2506.18088" target="_blank" rel="noopener">RoboTwin 2.0</a> tasks. Each configuration covers 100 episodes per task in both clean and randomized settings.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2 id="results-title">Stronger under a tighter budget.</h2></div><p>Matched comparisons on all 50 <a class="reference-cite" href="#ref-robotwin" role="doc-biblioref">RoboTwin 2.0 [2]</a> tasks. Each configuration covers 100 episodes per task in both clean and randomized settings.</p></div>
         <p class="results-explainer"><strong>Future tokens</strong> represent the model’s predicted future views; a smaller budget reduces the computation spent on these predictions. <strong>Clean</strong> uses standard scene appearances. <strong>Randomized</strong> adds variation such as clutter, lighting and backgrounds. The mean averages success across both settings.</p>
         <div class="results-layout">
           <div class="chart-panel">
@@ -162,10 +153,15 @@
     </section>
 
     <section class="section container" id="rollouts" aria-labelledby="rollouts-title">
-      <div class="section-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h2 id="rollouts-title">From instruction to action.</h2></div><p>Explore recorded keyframes from randomized scenes. Both models receive the same instruction and scene seed in each visualization rerun.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h2 id="rollouts-title">From instruction to action.</h2></div><p>Compare successes and remaining limitations at 60 and 240 future tokens. Each example explains what its recorded outcomes show; both models receive the same instruction and scene seed.</p></div>
       <div class="rollout-viewer">
         <div class="rollout-toolbar js-controls"><label for="scene-select">Task<select id="scene-select"><option value="place_empty_cup_4300000">Place the cup</option><option value="stamp_seal_4300006">Stamp the seal</option><option value="scan_object_4300090">Scan the object</option><option value="handover_mic_4300006">Hand over the microphone</option><option value="put_bottles_dustbin_4300006">Put bottles in the bin</option><option value="blocks_ranking_size_4300004">Rank blocks by size</option></select></label><div><span class="control-label">Future-token budget</span><div class="segmented" role="group" aria-label="Rollout future-token budget"><button type="button" data-budget="60" aria-pressed="true">60 tokens</button><button type="button" data-budget="240" aria-pressed="false">240 tokens</button></div></div></div>
         <p id="scene-instruction" class="instruction">“Place the handheld round blue cup onto the light gray coaster.”</p>
+        <div class="rollout-story" aria-live="polite" aria-atomic="true">
+          <h3 id="scene-story-title">Cup placement with a small prediction budget</h3>
+          <p id="scene-story-text">In this rerun, RARE completes the placement with 60 tokens while the released baseline reaches the step limit. Both models succeed with 240 tokens.</p>
+          <p id="scene-story-note" class="small">This earlier visualization is illustrative: the two 60-token outcomes were reversed for the same episode in the complete evaluation.</p>
+        </div>
         <div class="rollout-pair">
           <figure><div class="rollout-label"><h3>EfficientWAM <span>released</span></h3><span id="baseline-outcome" class="outcome failure">Step limit · t = 499</span></div><img id="baseline-frame" src="assets/rollouts/place_empty_cup_4300000-rt-32.webp" width="287" height="216" loading="lazy" alt="Released EfficientWAM, 60 tokens, place the cup at recorded step 32"><figcaption id="baseline-step">Recorded step t = 32</figcaption></figure>
           <figure><div class="rollout-label"><h3 class="rare-text">RARE</h3><span id="rare-outcome" class="outcome success">Success · t = 45</span></div><img id="rare-frame" src="assets/rollouts/place_empty_cup_4300000-ours-32.webp" width="287" height="216" loading="lazy" alt="RARE, 60 tokens, place the cup at recorded step 32"><figcaption id="rare-step">Recorded step t = 32</figcaption></figure>
@@ -191,6 +187,14 @@
   year = {2026},
   note = {Preprint}
 }</code></pre></div><p id="copy-status" role="status" class="copy-status"></p>
+    </section>
+    <section class="section container references-section" id="references" aria-labelledby="references-title" role="doc-bibliography">
+      <h2 id="references-title">References</h2>
+      <p class="references-intro">The base model and manipulation benchmark used in our experiments.</p>
+      <ol class="reference-list">
+        <li id="ref-efficientwam"><a href="https://arxiv.org/abs/2606.10040" target="_blank" rel="noopener">[1] Efficient-WAM: A 1B-Parameter World-Action Model with Low-Cost Future Imagination</a><p>Jiajun Li et al. · arXiv:2606.10040, 2026. The pretrained world-action model adapted by RARE and used for our baseline comparisons.</p></li>
+        <li id="ref-robotwin"><a href="https://arxiv.org/abs/2506.18088" target="_blank" rel="noopener">[2] RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation</a><p>Tianxing Chen et al. · arXiv:2506.18088, 2025. The demonstration corpus and 50-task benchmark used for training and evaluation.</p></li>
+      </ol>
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="#">RARE</a><p>Action-aware visual steering for world-action models</p><a href="https://github.com/gfmei/rare" target="_blank" rel="noopener">Project on GitHub</a></div></footer>

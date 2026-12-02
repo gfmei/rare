@@ -62,6 +62,37 @@ new ResizeObserver(entries => {
   }
 }).observe(document.getElementById("results-chart"));
 
+// Interpretations follow the manuscript supplement's Qualitative rollouts section.
+// Keep these separate from exported scene metadata; examples are not benchmark estimates.
+const rolloutStories = {
+  place_empty_cup: {
+    title: "Cup placement with a small prediction budget",
+    text: "In this rerun, RARE completes the placement with 60 tokens while the released baseline reaches the step limit. Both models succeed with 240 tokens.",
+    note: "This earlier visualization is illustrative: the two 60-token outcomes were reversed for the same episode in the complete evaluation."
+  },
+  stamp_seal: {
+    title: "Retaining success at 60 tokens",
+    text: "RARE completes stamping at step 44 with 60 tokens, while the released baseline reaches the step limit. Both 240-token models finish at step 46. This example shows a successful low-budget rollout with RARE."
+  },
+  scan_object: {
+    title: "Steering does not recover every low-budget failure",
+    text: "Both models fail to complete scanning with 60 tokens. With 240 tokens, both succeed at nearly the same step (56 for RARE, 57 for the baseline). Compare the budgets: this is a shared limitation at 60 tokens."
+  },
+  handover_mic: {
+    title: "A shared failure at 60 tokens",
+    text: "Neither model completes the microphone handover with 60 tokens. Both succeed with 240 tokens (RARE at step 79, the baseline at step 80). In this scene, steering alone does not recover success at the smaller budget."
+  },
+  put_bottles_dustbin: {
+    title: "The low-budget failure remains",
+    text: "Both models reach the step limit with 60 tokens; both complete bottle disposal at step 159 with 240 tokens. This example shows a remaining limitation: RARE does not make the 60-token configuration sufficient for this rollout."
+  },
+  blocks_ranking_size: {
+    title: "Eventual success, but much longer execution",
+    text: "With 60 tokens, RARE finishes sorting at step 707 while the baseline reaches the step limit. Both 240-token models finish at step 195. RARE recovers success here, but the smaller budget comes with much longer execution.",
+    note: "The displayed keyframes end at step 195. RARE’s 60-token success happens later, at step 707, and is recorded in the full episode outcome."
+  }
+};
+
 let tokenBudget = 60;
 const scenes = window.RARE_SCENES;
 const sceneSelect = document.getElementById("scene-select");
@@ -69,6 +100,12 @@ const slider = document.getElementById("frame-slider");
 function updateRollout() {
   const scene = scenes.find(item => item.id === sceneSelect.value);
   if (!scene) return;
+  const story = rolloutStories[scene.task];
+  document.getElementById("scene-story-title").textContent = story.title;
+  document.getElementById("scene-story-text").textContent = story.text;
+  const storyNote = document.getElementById("scene-story-note");
+  storyNote.textContent = story.note || "";
+  storyNote.hidden = !story.note;
   const frameIndex = Number(slider.value);
   const step = scene.steps[frameIndex];
   document.getElementById("scene-instruction").textContent = `“${scene.instruction}”`;
