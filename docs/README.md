@@ -22,6 +22,9 @@ All runtime asset paths are relative, so deployment under `/rare/` works without
 
 ## Editing
 
+- Keep the website self-contained: explain necessary terms where they first appear, use descriptive labels, and do not introduce module names or notation that require reading the paper. References provide optional depth, not missing explanations (author instruction, 2 December 2026).
+- The method diagram is responsive HTML in `index.html`, styled by the `method-*`, `flow-*` and `training-*` rules in `styles.css`. It shows current inputs, RARE's feature adjustments and prediction/control, with training signals explained separately. Its example image is an existing recorded initial frame. The detailed paper architecture (`assets/figures/overview.webp`) is retained as a source asset but is not embedded as the website explanation.
+- Method references link to the author paper (Section 3), Efficient-WAM (`arXiv:2606.10040`), and the RoboTwin benchmark (`arXiv:2506.18088`). Preserve these links and explain terms such as visual tokens and future-token budgets in the page itself.
 - `index.html`: paper title, author order, affiliations, prose, result table, links and citation.
 - `styles.css`: responsive layout and the paper's purple visual identity.
 - `app.js`: result chart, task/budget/keyframe controls and BibTeX copy fallback.
