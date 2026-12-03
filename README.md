@@ -2,7 +2,7 @@
 
 Guofeng Mei, Zanxi Ruan, Qinfeng Xiao, Jaime Corsetti, Chenhan Jiang, Marco Cristani, Yiming Wang, Fabio Poiesi
 
-**[Project website](https://tev-fbk.github.io/rare/)** · **[Paper and supplement](https://tev-fbk.github.io/rare/assets/rare-paper.pdf)** · **[Video](https://tev-fbk.github.io/rare/#video)**
+**[Project website](https://tev-fbk.github.io/rare/)** · **[Paper and supplement](https://arxiv.org/abs/2612.03768)** · **[Video](https://tev-fbk.github.io/rare/#video)**
 
 RARE (Relevance-supervised Action-aware Rotation of Encoder features) makes visual tokens more informative for the instructed action. Instruction-conditioned, bounded feature rotations adapt a frozen visual encoder while retaining its spatial grid and token count. Demonstration-derived observed-change and action-sensitivity targets teach where to steer.
 
@@ -27,6 +27,9 @@ Open http://localhost:8765/. See [docs/README.md](docs/README.md) for asset prov
   title = {Action-aware visual steering for world-action models},
   author = {Mei, Guofeng and Ruan, Zanxi and Xiao, Qinfeng and Corsetti, Jaime and Jiang, Chenhan and Cristani, Marco and Wang, Yiming and Poiesi, Fabio},
   year = {2026},
-  note = {Preprint}
+  eprint = {2612.03768},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.03768}
 }
 ```
